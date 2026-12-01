@@ -5680,6 +5680,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(highlight-changes ((,c :foreground ,warning :underline nil)))
     `(highlight-changes-delete ((,c :foreground ,err :underline t)))
     `(hl-line ((,c :background ,bg-hl-line :extend t)))
+    `(hl-line-nonselected ((,c :background ,bg-dim :extend t)))
 ;;;;; highlight-numbers
     `(highlight-numbers-number ((,c :foreground ,constant)))
 ;;;;; highlight-thing
