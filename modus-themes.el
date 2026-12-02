@@ -6253,6 +6253,7 @@ If COLOR is unspecified, then return :box unspecified."
        (((supports :box t))
         ,@(modus-themes--box border-mode-line-inactive nil nil))
        (t :underline ,border-mode-line-inactive)))
+    `(mode-line-recursive-edit ((,c :inherit modus-themes-bold :foreground ,modeline-warning)))
 ;;;;; mood-line
     `(mood-line-modified ((,c :inherit modus-themes-slant)))
     `(mood-line-status-error ((,c :foreground ,err)))
