@@ -3851,7 +3851,7 @@ Use `modus-themes-sort' to sort by light and then dark background."
     modus-themes-items))
 
 (defun modus-themes-known-p (themes)
-  "Return THEMES if they are among `modus-themes-get-themes' else nil.
+  "Return THEMES if they are among `modus-themes-get-all-known-themes' else nil.
 THEMES is either a list of symbols, like `modus-themes-items' or a
 symbol."
   (let ((known-themes (modus-themes-get-all-known-themes)))
