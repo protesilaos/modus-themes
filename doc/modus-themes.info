@@ -6649,38 +6649,38 @@ Ideas and user feedback
      Rellermeyer, Burgess Chang, Charlotte Van Petegem, Christian
      Tietze, Christopher Dimech, Christopher League, Damien Cassou,
      Daniel Mendler, Dario Gjorgjevski, David Edmondson, Davor Rotim,
-     Divan Santana, Dmitry Gutov, Dominik Schrempf, Eliraz Kedmi,
-     Emanuele Michele Alberto Monterosso, Eshel Yaron, Farasha Euker,
-     Feng Shu, Filippo Argiolas, Gaston Cabotin, Gautier Ponsinet, Gerry
-     Agbobada, Gianluca Recchia, Gonçalo Marrafa, Guilherme Semente,
-     Gustavo Barros, Hörmetjan Yiltiz, Ilja Kocken, Imran Khan, Iris
-     Garcia, Ivan Popovych, Jabir Ali Ouassou, James Ferguson, JD Smith,
-     Jeremy Friesen, Jerry Zhang, Johannes Grødem, John Haman, John
-     Sullivan, John Wick, Jonas Collberg, Jorge Morais, Joshua O'Connor,
-     Julio C.  Villasante, Kenta Usami, Kevin Fleming, Kévin Le Gouguec,
-     Kevin Kainan Li, Kostadin Ninev, Laith Bahodi, Lasse Lindner, Len
-     Trigg, Lennart C. Karssen, Lucas Jimenez, Luis Miguel Castañeda,
-     Magne Hov, Manuel Giraud, Manuel Uberti, Mark Bestley, Mark Burton,
-     Mark Simpson, Marko Kocic, Markus Beppler, Matt Armstrong, Matthias
-     Fuchs, Mattias Engdegård, Mauro Aranda, Maxime Tréca, Michael
-     Goldenberg, Mike Crowe, Morgan Smith, Morgan Willcock, Morten
-     Kjeldgaard, Murilo Pereira, Nicky van Foreest, Nicolas De Jaeghere,
-     Nicolas Semrau, Olaf Meeuwissen, Oliver Epper, Pablo Stafforini,
-     Paul Poloskov, Pengji Zhang, Pete Kazmier, Peter Wu, Philip
-     Kaludercic, Pierre Téchoueyres, Pranshu Sharma, Przemysław Kryger,
-     Robert Hepple, Roman Rudakov, Roshan Shariff, Russell Sim, Ryan
-     Phillips, Rytis Paškauskas, Rudolf Adamkovič, Sam Kleinman, Samuel
-     Culpepper, Saša Janiška, Shreyas Ragavan, Simon Pugnet, Stéphane
-     Marks, Steve Downey, Tassilo Horn, Thanos Apollo, Thibaut Verron,
-     Thomas Heartman, Togan Muftuoglu, Tony Zorman, Trey Merkley, Tomasz
-     Hołubowicz, Toon Claes, Troy Brown, Uri Sharf, Utkarsh Singh,
-     Vincent Foley, Yuta Yamamoto, Zoltan Kiraly.  As well as users:
-     Ben, CsBigDataHub1, Emacs Contrib, Eugene, Fourchaux, Fredrik,
-     Moesasji, Nick, Summer Emacs, TheBlob42, TitusMu, Trey,
-     aikrahguzar, amano-kenji, baconabo, bangedorrunt, bepolymathe,
-     bit9tream, case-lambda, catweazle9, chainedghost, derek-upham,
-     doolio, fleimgruber, gitrj95, iSeeU, jixiuf, ltmsyvag, okamsn,
-     pedro-nonfree, pRot0ta1p, realazy, shimeike, shipmints,
+     Divan Santana, Dmitry Gutov, Dominik Schrempf, Edgar Vincent,
+     Eliraz Kedmi, Emanuele Michele Alberto Monterosso, Eshel Yaron,
+     Farasha Euker, Feng Shu, Filippo Argiolas, Gaston Cabotin, Gautier
+     Ponsinet, Gerry Agbobada, Gianluca Recchia, Gonçalo Marrafa,
+     Guilherme Semente, Gustavo Barros, Hörmetjan Yiltiz, Ilja Kocken,
+     Imran Khan, Iris Garcia, Ivan Popovych, Jabir Ali Ouassou, James
+     Ferguson, JD Smith, Jeremy Friesen, Jerry Zhang, Johannes Grødem,
+     John Haman, John Sullivan, John Wick, Jonas Collberg, Jorge Morais,
+     Joshua O'Connor, Julio C.  Villasante, Kenta Usami, Kevin Fleming,
+     Kévin Le Gouguec, Kevin Kainan Li, Kostadin Ninev, Laith Bahodi,
+     Lasse Lindner, Len Trigg, Lennart C. Karssen, Lucas Jimenez, Luis
+     Miguel Castañeda, Magne Hov, Manuel Giraud, Manuel Uberti, Mark
+     Bestley, Mark Burton, Mark Simpson, Marko Kocic, Markus Beppler,
+     Matt Armstrong, Matthias Fuchs, Mattias Engdegård, Mauro Aranda,
+     Maxime Tréca, Michael Goldenberg, Mike Crowe, Morgan Smith, Morgan
+     Willcock, Morten Kjeldgaard, Murilo Pereira, Nicky van Foreest,
+     Nicolas De Jaeghere, Nicolas Semrau, Olaf Meeuwissen, Oliver Epper,
+     Pablo Stafforini, Paul Poloskov, Pengji Zhang, Pete Kazmier, Peter
+     Wu, Philip Kaludercic, Pierre Téchoueyres, Pranshu Sharma,
+     Przemysław Kryger, Robert Hepple, Roman Rudakov, Roshan Shariff,
+     Russell Sim, Ryan Phillips, Rytis Paškauskas, Rudolf Adamkovič, Sam
+     Kleinman, Samuel Culpepper, Saša Janiška, Shreyas Ragavan, Simon
+     Pugnet, Stéphane Marks, Steve Downey, Tassilo Horn, Thanos Apollo,
+     Thibaut Verron, Thomas Heartman, Togan Muftuoglu, Tony Zorman, Trey
+     Merkley, Tomasz Hołubowicz, Toon Claes, Troy Brown, Uri Sharf,
+     Utkarsh Singh, Vincent Foley, Yuta Yamamoto, Zoltan Kiraly.  As
+     well as users: Ben, CsBigDataHub1, Emacs Contrib, Eugene,
+     Fourchaux, Fredrik, Moesasji, Nick, Summer Emacs, TheBlob42,
+     TitusMu, Trey, aikrahguzar, amano-kenji, baconabo, bangedorrunt,
+     bepolymathe, bit9tream, case-lambda, catweazle9, chainedghost,
+     derek-upham, doolio, fleimgruber, gitrj95, iSeeU, jixiuf, ltmsyvag,
+     okamsn, pedro-nonfree, pRot0ta1p, realazy, shimeike, shipmints,
      soaringbird, tumashu, vpxyz, wakamenod.
 
 Packaging
@@ -7533,11 +7533,11 @@ Node: Sources of the themes282027
 Node: Issues you can help with282768
 Node: Patches require copyright assignment to the FSF284090
 Node: Acknowledgements286304
-Node: GNU Free Documentation License291314
-Node: Indices316477
-Node: Function index316656
-Node: Variable index321563
-Node: Concept index326140
+Node: GNU Free Documentation License291329
+Node: Indices316492
+Node: Function index316671
+Node: Variable index321578
+Node: Concept index326155
 
 End Tag Table
 
