@@ -5385,6 +5385,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(erc-input-face ((,c :foreground ,fnname)))
     `(erc-inverse-face ((,c :inherit erc-default-face :inverse-video t)))
     `(erc-keep-place-indicator-arrow ((,c :foreground ,info)))
+    `(erc-keep-place-indicator-line ((,c :underline (:style wave :color ,underline-note))))
     `(erc-keyword-face ((,c :inherit modus-themes-bold :foreground ,keyword)))
     `(erc-my-nick-face ((,c :inherit modus-themes-bold :foreground ,name)))
     `(erc-my-nick-prefix-face ((,c :inherit modus-themes-bold :foreground ,name)))
