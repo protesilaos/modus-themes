@@ -98,6 +98,13 @@ platform. You are welcome to append your project to the relevant list.
 
 In linking to these projects, I am not endorsing anybody's views.
 
+## Monochrome themes
+
+I am also the developer of the `doric-themes` package for Emacs. For
+example, `doric-light` is like `modus-operandi` while `doric-dark` is
+like `modus-vivendi`. The Doric themes are minimalist and highly
+legible as well: <https://github.com/protesilaos/doric-themes>.
+
 ### Emacs themes based on Modus
 
 This is not an exhaustive list. You are welcome to add your package
