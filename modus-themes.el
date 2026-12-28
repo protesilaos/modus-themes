@@ -4623,6 +4623,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(escape-glyph ((,c :inherit modus-themes-bold :foreground ,keybind)))
     `(file-name-shadow ((,c :foreground ,fg-dim)))
     `(header-line ((,c :inherit modus-themes-ui-variable-pitch :background ,bg-dim)))
+    `(header-line-active ((,c :inherit modus-themes-ui-variable-pitch :background ,bg-dim)))
     `(header-line-inactive ((,c :inherit modus-themes-ui-variable-pitch :background ,bg-dim :foreground ,fg-dim)))
     `(header-line-highlight ((,c :background ,bg-hover :foreground ,fg-main :box ,fg-main)))
     `(help-argument-name ((,c :inherit modus-themes-slant :foreground ,variable)))
