@@ -316,7 +316,7 @@ the same as using the command `modus-themes-select'."
 If the value is nil, then rotation applies to all themes returned by
 `modus-themes-get-themes'."
   :type `(repeat
-          (choice :tag "A theme among the `modus-themes-items'"
+          (choice :tag "A theme among the Modus themes"
                   ,@(mapcar
                      (lambda (theme)
                        (list 'const theme))
