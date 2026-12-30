@@ -4219,7 +4219,8 @@ THEMES."
      "Limit to the dark or light subset of the themes."))))
 
 (defun modus-themes-load-random-subr (background-mode)
-  "Return theme for `modus-themes-load-random' given BACKGROUND-MODE."
+  "Return theme for `modus-themes-load-random' given BACKGROUND-MODE.
+Account for the user option `modus-themes-to-load-at-random'."
   (if-let* ((all-themes (or modus-themes-to-load-at-random (modus-themes-get-themes)))
             (themes (modus-themes-filter-by-background-mode all-themes background-mode)))
       (let* ((current (modus-themes-get-current-theme))
@@ -4231,6 +4232,9 @@ THEMES."
 ;;;###autoload
 (defun modus-themes-load-random (&optional background-mode)
   "Load a Modus theme at random, excluding the current one.
+By default, all Modus themes are considered unless the user option
+`modus-themes-to-load-at-random' is set, in which case only those are
+considered.
 
 With optional BACKGROUND-MODE as a prefix argument, prompt to limit the
 set of themes to either dark or light variants.  When called from Lisp,
