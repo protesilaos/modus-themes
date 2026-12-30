@@ -328,7 +328,7 @@ If the value is nil, then rotation applies to all themes returned by
   :group 'modus-themes)
 
 (defcustom modus-themes-to-load-at-random nil
-  "List of Modus themes for `modus-themes-load-theme' and related.
+  "List of Modus themes for `modus-themes-load-random' and related.
 If the value is nil, then all themes returned by the function
 `modus-themes-get-themes' are considered."
   :type `(repeat
