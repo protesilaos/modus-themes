@@ -108,6 +108,7 @@ Customization options
 * Italic constructs::            Toggle italic font constructs in code
 * Option for which themes to toggle::
 * Option for which themes to rotate::
+* Option for which themes to load at random::
 * Mixed fonts::                  Toggle mixing of font families
 * Org mode blocks::              Choose among plain, gray, or tinted backgrounds
 * Heading styles::               Choose among several styles, also per heading level
@@ -658,6 +659,7 @@ is already active, it must be reloaded for changes to take effect.
 * Italic constructs::            Toggle italic font constructs in code
 * Option for which themes to toggle::
 * Option for which themes to rotate::
+* Option for which themes to load at random::
 * Mixed fonts::                  Toggle mixing of font families
 * Org mode blocks::              Choose among plain, gray, or tinted backgrounds
 * Heading styles::               Choose among several styles, also per heading level
@@ -730,7 +732,7 @@ all themes returned by the function ‘modus-themes-get-themes’ (*note
 Build on top of the Modus themes: Build on top of the Modus themes.).
 
 
-File: modus-themes.info,  Node: Option for which themes to rotate,  Next: Mixed fonts,  Prev: Option for which themes to toggle,  Up: Customization options
+File: modus-themes.info,  Node: Option for which themes to rotate,  Next: Option for which themes to load at random,  Prev: Option for which themes to toggle,  Up: Customization options
 
 5.5 Option for which themes to rotate
 =====================================
@@ -749,9 +751,59 @@ part of the background mode they are targetting.  [ These two commands
 are introduced as part of 5.4.0-dev.  ]
 
 
-File: modus-themes.info,  Node: Mixed fonts,  Next: Org mode blocks,  Prev: Option for which themes to rotate,  Up: Customization options
+File: modus-themes.info,  Node: Option for which themes to load at random,  Next: Mixed fonts,  Prev: Option for which themes to rotate,  Up: Customization options
 
-5.6 Option for font mixing
+5.6 Option for which themes to load at random
+=============================================
+
+[ The ‘modus-themes-to-load-at-random’ is part of 5.4.0-dev.  ]
+
+   The user option ‘modus-themes-to-load-at-random’ specifies which
+themes to consider when loading one at random with the commands
+‘modus-themes-load-random’, ‘modus-themes-load-random-light’, and
+‘modus-themes-load-random-dark’.
+
+   Possible values include all themes returned by the function
+‘modus-themes-get-themes’ (*note Build on top of the Modus themes: Build
+on top of the Modus themes.).  Below are some examples on how this can
+be configured.
+
+   This is the simplest case.  Just specify a list of Modus themes.
+
+     ;; Those specific themes
+     (setq modus-themes-to-load-at-random '(modus-operandi modus-vivendi modus-vivendi-tinted))
+
+   This is a list of themes minus those specified in the ‘lambda’.
+
+     ;; All themes except '(modus-operandi-tritanopia modus-vivendi-tritanopia)
+     (setq modus-themes-to-load-at-random
+           (seq-remove
+            (lambda (theme)
+              (memq theme '(modus-operandi-tritanopia modus-vivendi-tritanopia)))
+            (modus-themes-get-themes)))
+
+   And this one is for cases where a theme is built on top of Modus and
+the user wants to control the themes to load from which family.
+
+     ;; If you are using `doric-themes-take-over-modus-themes-mode' or
+     ;; related, `modus-themes-get-themes' returns themes from that family
+     ;; alone.
+     ;;
+     ;; If you are using `modus-themes-include-derivatives-mode' you get
+     ;; all Modus themes.
+     ;;
+     ;; An alternative is (modus-themes-get-all-known-themes 'doric-themes)
+     ;; and the like.
+     (setq modus-themes-to-load-at-random
+           (seq-remove
+            (lambda (theme)
+              (memq theme '(doric-pine doric-walnut)))
+            (modus-themes-get-themes)))
+
+
+File: modus-themes.info,  Node: Mixed fonts,  Next: Org mode blocks,  Prev: Option for which themes to load at random,  Up: Customization options
+
+5.7 Option for font mixing
 ==========================
 
 The user option ‘modus-themes-mixed-fonts’ sets up Modus to render
@@ -775,7 +827,7 @@ for Org and others.).
 
 File: modus-themes.info,  Node: Org mode blocks,  Next: Heading styles,  Prev: Mixed fonts,  Up: Customization options
 
-5.7 Option for org-mode block styles
+5.8 Option for org-mode block styles
 ====================================
 
 As part of version ‘4.4.0’, the ‘modus-themes-org-blocks’ is no more.
@@ -791,7 +843,7 @@ language: DIY Use colored Org source blocks per language.).
 
 File: modus-themes.info,  Node: Heading styles,  Next: UI typeface,  Prev: Org mode blocks,  Up: Customization options
 
-5.8 Option for the headings' overall style
+5.9 Option for the headings' overall style
 ==========================================
 
 Brief: Heading styles with optional list of values per heading level.
@@ -920,8 +972,8 @@ less colorful.
 
 File: modus-themes.info,  Node: UI typeface,  Next: Palette overrides,  Prev: Heading styles,  Up: Customization options
 
-5.9 Option for variable-pitch font in UI elements
-=================================================
+5.10 Option for variable-pitch font in UI elements
+==================================================
 
 Brief: Toggle the use of proportionately spaced (‘variable-pitch’) fonts
 in the User Interface.
@@ -950,7 +1002,7 @@ for Org and others.
 
 File: modus-themes.info,  Node: Palette overrides,  Next: Palette extension,  Prev: UI typeface,  Up: Customization options
 
-5.10 Option for palette overrides
+5.11 Option for palette overrides
 =================================
 
 This section describes palette overrides in detail.  For a simpler
@@ -1069,7 +1121,7 @@ watch:
 
 File: modus-themes.info,  Node: Palette extension,  Prev: Palette overrides,  Up: Customization options
 
-5.11 Option to extend the palette
+5.12 Option to extend the palette
 =================================
 
 It is possible to extend the palette of each theme.  For example, the
@@ -6671,17 +6723,18 @@ Ideas and user feedback
      Przemysław Kryger, Robert Hepple, Roman Rudakov, Roshan Shariff,
      Russell Sim, Ryan Phillips, Rytis Paškauskas, Rudolf Adamkovič, Sam
      Kleinman, Samuel Culpepper, Saša Janiška, Shreyas Ragavan, Simon
-     Pugnet, Stéphane Marks, Steve Downey, Tassilo Horn, Thanos Apollo,
-     Thibaut Verron, Thomas Heartman, Togan Muftuoglu, Tony Zorman, Trey
-     Merkley, Tomasz Hołubowicz, Toon Claes, Troy Brown, Uri Sharf,
-     Utkarsh Singh, Vincent Foley, Yuta Yamamoto, Zoltan Kiraly.  As
-     well as users: Ben, CsBigDataHub1, Emacs Contrib, Eugene,
-     Fourchaux, Fredrik, Moesasji, Nick, Summer Emacs, TheBlob42,
-     TitusMu, Trey, aikrahguzar, amano-kenji, baconabo, bangedorrunt,
-     bepolymathe, bit9tream, case-lambda, catweazle9, chainedghost,
-     derek-upham, doolio, fleimgruber, gitrj95, iSeeU, jixiuf, ltmsyvag,
-     okamsn, pedro-nonfree, pRot0ta1p, realazy, shimeike, shipmints,
-     soaringbird, superuser-does, tumashu, vpxyz, wakamenod.
+     Pugnet, Stéphane Marks, Spike Leung, Steve Downey, Tassilo Horn,
+     Thanos Apollo, Thibaut Verron, Thomas Heartman, Togan Muftuoglu,
+     Tony Zorman, Trey Merkley, Tomasz Hołubowicz, Toon Claes, Troy
+     Brown, Uri Sharf, Utkarsh Singh, Vincent Foley, Yuta Yamamoto,
+     Zoltan Kiraly.  As well as users: Ben, CsBigDataHub1, Emacs
+     Contrib, Eugene, Fourchaux, Fredrik, Moesasji, Nick, Summer Emacs,
+     TheBlob42, TitusMu, Trey, aikrahguzar, amano-kenji, baconabo,
+     bangedorrunt, bepolymathe, bit9tream, case-lambda, catweazle9,
+     chainedghost, derek-upham, doolio, fleimgruber, gitrj95, iSeeU,
+     jixiuf, ltmsyvag, okamsn, pedro-nonfree, pRot0ta1p, realazy,
+     shimeike, shipmints, soaringbird, superuser-does, tumashu, vpxyz,
+     wakamenod.
 
 Packaging
      Basil L. Contovounesios, Eli Zaretskii, Glenn Morris, Mauro Aranda,
@@ -7226,8 +7279,14 @@ B.1 Function index
 * modus-themes-list-colors:              Preview theme colors. (line  6)
 * modus-themes-list-colors-current:      Preview theme colors. (line 11)
 * modus-themes-load-random:              Enable and load.      (line 19)
+* modus-themes-load-random <1>:          Option for which themes to load at random.
+                                                               (line  8)
 * modus-themes-load-random-dark:         Enable and load.      (line 47)
+* modus-themes-load-random-dark <1>:     Option for which themes to load at random.
+                                                               (line  8)
 * modus-themes-load-random-light:        Enable and load.      (line 49)
+* modus-themes-load-random-light <1>:    Option for which themes to load at random.
+                                                               (line  8)
 * modus-themes-load-theme:               Enable and load.      (line  6)
 * modus-themes-preview-colors:           Preview theme colors. (line 19)
 * modus-themes-preview-colors-current:   Preview theme colors. (line 19)
@@ -7316,6 +7375,8 @@ B.2 Variable index
                                                                (line  6)
 * modus-themes-registered-items:         Build on top of the Modus themes.
                                                                (line 21)
+* modus-themes-to-load-at-random:        Option for which themes to load at random.
+                                                               (line  8)
 * modus-themes-to-rotate:                Option for which themes to rotate.
                                                                (line  6)
 * modus-themes-to-toggle:                Option for which themes to toggle.
@@ -7405,139 +7466,140 @@ B.3 Concept index
 
 Tag Table:
 Node: Top874
-Node: Overview9012
-Node: How do the themes look like11837
-Node: Learn about the latest changes12218
-Node: Installation12605
-Node: Install manually from source13204
-Node: Install from source with package-vc-install14228
-Node: Install from GNU ELPA14992
-Node: Dealing with byte compilation errors15610
-Node: Sample configuration16757
-Node: The require-theme for built-in Emacs themes18493
-Node: Enable and load20005
-Node: Difference between loading and enabling22082
-Node: Customization options22965
-Node: Disable other themes25828
-Node: Bold constructs26540
-Node: Italic constructs27369
-Node: Option for which themes to toggle28332
-Node: Option for which themes to rotate28869
-Node: Mixed fonts29819
-Node: Org mode blocks30932
-Node: Heading styles31666
-Node: UI typeface36931
-Node: Palette overrides37902
-Node: Palette extension42279
-Node: Preview theme colors44754
-Node: Commands for the preview palette buffer46449
-Node: Use colors from the Modus themes palette48548
-Node: Get a single color from the palette with modus-themes-get-color-value49581
-Node: Use theme colors in code with modus-themes-with-colors51962
-Node: Advanced customization54312
-Node: DIY Palette override presets56126
-Node: DIY Add support for vc-annotate58954
-Node: DIY Add support for engrave-faces60480
-Node: DIY Stylistic variants using palette overrides70507
-Node: DIY Make the mode line borderless72565
-Node: DIY Make the active mode line colorful73938
-Node: DIY Make the tab bar more or less colorful76154
-Node: DIY Make the fringe invisible or another color78089
-Node: DIY Make links use subtle or no underlines79284
-Node: DIY Make prompts more or less colorful80400
-Node: DIY Make completion matches more or less colorful81661
-Node: DIY Make comments yellow and strings green85147
-Node: DIY Make code syntax use the old alt-syntax style86851
-Node: DIY Make use of alternative styles for code syntax89960
-Node: DIY Make matching parenthesis more or less intense93421
-Node: DIY Make box buttons more or less gray94790
-Node: DIY Make TODO and DONE more or less intense95802
-Node: DIY Make headings more or less colorful97299
-Node: DIY Make Org block colors more or less colorful99413
-Node: DIY Make Org agenda more or less colorful103867
-Node: DIY Make inline code in prose use alternative styles107039
-Node: DIY Make mail citations and headers more or less colorful109327
-Node: DIY Make the region preserve text colors plus other styles111691
-Node: DIY Make mouse highlights more or less colorful113245
-Node: DIY Make language underlines less colorful114256
-Node: DIY Make line numbers use alternative styles115406
-Node: DIY Make diffs use only a foreground117047
-Node: DIY Make deuteranopia diffs red and blue instead of yellow and blue119928
-Node: DIY More accurate colors in terminal emulators122398
-Node: DIY Range of color with terminal emulators123706
-Node: DIY Per-theme customization settings126498
-Node: DIY Do not extend the region background127931
-Node: DIY Add padding to the mode line128728
-Node: DIY Remap face with local value131653
-Node: DIY Font configurations for Org and others134185
-Ref: DIY Font configurations for Org and others-Footnote-1137167
-Node: DIY Configure bold and italic faces137354
-Node: DIY Custom Org todo keyword and priority faces141988
-Node: DIY Custom Org emphasis faces145728
-Node: DIY Use colored Org source blocks per language150599
-Node: DIY Measure color contrast155328
-Node: DIY Load theme depending on time of day158045
-Node: DIY Backdrop for pdf-tools159072
-Node: DIY Toggle themes without reloading them162262
-Node: DIY Use more spacious margins or padding in Emacs frames163609
-Node: DIY Custom hl-todo colors167841
-Node: DIY Add support for solaire-mode169656
-Node: DIY Add support for meow-mode172763
-Node: DIY Add support for combobulate174573
-Node: DIY Use a hook at the post-load-theme phase178196
-Node: DIY A theme-agnostic hook for theme loading180543
-Node: Build on top of the Modus themes183170
-Node: Complete example of a Modus derivative theme189407
-Node: Complete example of a package that is derived from Modus190565
-Node: Complete example of a private theme derived from Modus193712
-Node: Complete example of a custom theme with its own palette195487
-Node: Complete example that also uses modus-themes-generate-palette200244
-Node: Determine what counts as a Modus theme217187
-Node: Create convenience commands to load a derivative theme220628
-Node: Arrange to activate your derivative themes222967
-Node: Face coverage225054
-Node: Supported packages225518
-Node: Indirectly covered packages231553
-Node: Notes on individual packages232911
-Node: Note on calendarel weekday and weekend colors234013
-Node: Note on git-gutter in Doom Emacs235163
-Node: Note on php-mode multiline comments237685
-Node: Note on underlines in compilation buffers238447
-Node: Note on inline Latex in Org buffers239321
-Node: Note on dimmerel239932
-Node: Note on display-fill-column-indicator-mode241417
-Node: Note on highlight-parenthesesel242868
-Node: Note on mmm-modeel background colors248947
-Node: Note for prism251298
-Node: Note on company-mode overlay pop-up254509
-Ref: Note on company-mode overlay pop-up-Footnote-1255239
-Ref: Note on company-mode overlay pop-up-Footnote-2255306
-Node: Note on ERC escaped color sequences255361
-Ref: Note on ERC escaped color sequences-Footnote-1256789
-Node: Note on powerline or spaceline256899
-Node: Note on SHR colors257315
-Node: Note on SHR fonts257736
-Node: Note on Ement colors and fonts258425
-Node: Note on pdf-tools link hints259945
-Node: Note on the Notmuch logo262403
-Node: Note on goto-address-mode faces262937
-Node: Frequently Asked Questions264057
-Node: Is the contrast ratio about adjacent colors?264687
-Node: What does it mean to avoid exaggerations?266192
-Node: Why are colors mostly variants of blue magenta cyan?268042
-Node: What is the best setup for legibility?272454
-Node: Are these color schemes?275095
-Node: Port the Modus themes to other platforms?278738
-Node: Contributing281628
-Node: Sources of the themes282027
-Node: Issues you can help with282768
-Node: Patches require copyright assignment to the FSF284090
-Node: Acknowledgements286304
-Node: GNU Free Documentation License291345
-Node: Indices316508
-Node: Function index316687
-Node: Variable index321594
-Node: Concept index326171
+Node: Overview9058
+Node: How do the themes look like11883
+Node: Learn about the latest changes12264
+Node: Installation12651
+Node: Install manually from source13250
+Node: Install from source with package-vc-install14274
+Node: Install from GNU ELPA15038
+Node: Dealing with byte compilation errors15656
+Node: Sample configuration16803
+Node: The require-theme for built-in Emacs themes18539
+Node: Enable and load20051
+Node: Difference between loading and enabling22128
+Node: Customization options23011
+Node: Disable other themes25920
+Node: Bold constructs26632
+Node: Italic constructs27461
+Node: Option for which themes to toggle28424
+Node: Option for which themes to rotate28961
+Node: Option for which themes to load at random29941
+Node: Mixed fonts32009
+Node: Org mode blocks33130
+Node: Heading styles33864
+Node: UI typeface39129
+Node: Palette overrides40102
+Node: Palette extension44479
+Node: Preview theme colors46954
+Node: Commands for the preview palette buffer48649
+Node: Use colors from the Modus themes palette50748
+Node: Get a single color from the palette with modus-themes-get-color-value51781
+Node: Use theme colors in code with modus-themes-with-colors54162
+Node: Advanced customization56512
+Node: DIY Palette override presets58326
+Node: DIY Add support for vc-annotate61154
+Node: DIY Add support for engrave-faces62680
+Node: DIY Stylistic variants using palette overrides72707
+Node: DIY Make the mode line borderless74765
+Node: DIY Make the active mode line colorful76138
+Node: DIY Make the tab bar more or less colorful78354
+Node: DIY Make the fringe invisible or another color80289
+Node: DIY Make links use subtle or no underlines81484
+Node: DIY Make prompts more or less colorful82600
+Node: DIY Make completion matches more or less colorful83861
+Node: DIY Make comments yellow and strings green87347
+Node: DIY Make code syntax use the old alt-syntax style89051
+Node: DIY Make use of alternative styles for code syntax92160
+Node: DIY Make matching parenthesis more or less intense95621
+Node: DIY Make box buttons more or less gray96990
+Node: DIY Make TODO and DONE more or less intense98002
+Node: DIY Make headings more or less colorful99499
+Node: DIY Make Org block colors more or less colorful101613
+Node: DIY Make Org agenda more or less colorful106067
+Node: DIY Make inline code in prose use alternative styles109239
+Node: DIY Make mail citations and headers more or less colorful111527
+Node: DIY Make the region preserve text colors plus other styles113891
+Node: DIY Make mouse highlights more or less colorful115445
+Node: DIY Make language underlines less colorful116456
+Node: DIY Make line numbers use alternative styles117606
+Node: DIY Make diffs use only a foreground119247
+Node: DIY Make deuteranopia diffs red and blue instead of yellow and blue122128
+Node: DIY More accurate colors in terminal emulators124598
+Node: DIY Range of color with terminal emulators125906
+Node: DIY Per-theme customization settings128698
+Node: DIY Do not extend the region background130131
+Node: DIY Add padding to the mode line130928
+Node: DIY Remap face with local value133853
+Node: DIY Font configurations for Org and others136385
+Ref: DIY Font configurations for Org and others-Footnote-1139367
+Node: DIY Configure bold and italic faces139554
+Node: DIY Custom Org todo keyword and priority faces144188
+Node: DIY Custom Org emphasis faces147928
+Node: DIY Use colored Org source blocks per language152799
+Node: DIY Measure color contrast157528
+Node: DIY Load theme depending on time of day160245
+Node: DIY Backdrop for pdf-tools161272
+Node: DIY Toggle themes without reloading them164462
+Node: DIY Use more spacious margins or padding in Emacs frames165809
+Node: DIY Custom hl-todo colors170041
+Node: DIY Add support for solaire-mode171856
+Node: DIY Add support for meow-mode174963
+Node: DIY Add support for combobulate176773
+Node: DIY Use a hook at the post-load-theme phase180396
+Node: DIY A theme-agnostic hook for theme loading182743
+Node: Build on top of the Modus themes185370
+Node: Complete example of a Modus derivative theme191607
+Node: Complete example of a package that is derived from Modus192765
+Node: Complete example of a private theme derived from Modus195912
+Node: Complete example of a custom theme with its own palette197687
+Node: Complete example that also uses modus-themes-generate-palette202444
+Node: Determine what counts as a Modus theme219387
+Node: Create convenience commands to load a derivative theme222828
+Node: Arrange to activate your derivative themes225167
+Node: Face coverage227254
+Node: Supported packages227718
+Node: Indirectly covered packages233753
+Node: Notes on individual packages235111
+Node: Note on calendarel weekday and weekend colors236213
+Node: Note on git-gutter in Doom Emacs237363
+Node: Note on php-mode multiline comments239885
+Node: Note on underlines in compilation buffers240647
+Node: Note on inline Latex in Org buffers241521
+Node: Note on dimmerel242132
+Node: Note on display-fill-column-indicator-mode243617
+Node: Note on highlight-parenthesesel245068
+Node: Note on mmm-modeel background colors251147
+Node: Note for prism253498
+Node: Note on company-mode overlay pop-up256709
+Ref: Note on company-mode overlay pop-up-Footnote-1257439
+Ref: Note on company-mode overlay pop-up-Footnote-2257506
+Node: Note on ERC escaped color sequences257561
+Ref: Note on ERC escaped color sequences-Footnote-1258989
+Node: Note on powerline or spaceline259099
+Node: Note on SHR colors259515
+Node: Note on SHR fonts259936
+Node: Note on Ement colors and fonts260625
+Node: Note on pdf-tools link hints262145
+Node: Note on the Notmuch logo264603
+Node: Note on goto-address-mode faces265137
+Node: Frequently Asked Questions266257
+Node: Is the contrast ratio about adjacent colors?266887
+Node: What does it mean to avoid exaggerations?268392
+Node: Why are colors mostly variants of blue magenta cyan?270242
+Node: What is the best setup for legibility?274654
+Node: Are these color schemes?277295
+Node: Port the Modus themes to other platforms?280938
+Node: Contributing283828
+Node: Sources of the themes284227
+Node: Issues you can help with284968
+Node: Patches require copyright assignment to the FSF286290
+Node: Acknowledgements288504
+Node: GNU Free Documentation License293563
+Node: Indices318726
+Node: Function index318905
+Node: Variable index324283
+Node: Concept index329017
 
 End Tag Table
 

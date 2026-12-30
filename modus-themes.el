@@ -327,6 +327,22 @@ If the value is nil, then rotation applies to all themes returned by
   :version "31.1"
   :group 'modus-themes)
 
+(defcustom modus-themes-to-load-at-random nil
+  "List of Modus themes for `modus-themes-load-theme' and related.
+If the value is nil, then all themes returned by the function
+`modus-themes-get-themes' are considered."
+  :type `(repeat
+          (choice :tag "A theme among the Modus themes"
+                  ,@(mapcar
+                     (lambda (theme)
+                       (list 'const theme))
+                     (if (fboundp 'modus-themes-get-themes)
+                         (modus-themes-get-themes)
+                       modus-themes-items))))
+  :package-version '(modus-themes . "5.4.0")
+  :version "32.1"
+  :group 'modus-themes)
+
 (defvaralias 'modus-themes-post-load-hook 'modus-themes-after-load-theme-hook
   "Alias for `modus-themes-after-load-theme-hook'.")
 
@@ -4204,13 +4220,13 @@ THEMES."
 
 (defun modus-themes-load-random-subr (background-mode)
   "Return theme for `modus-themes-load-random' given BACKGROUND-MODE."
-  (let* ((themes (modus-themes-filter-by-background-mode
-                  (modus-themes-get-themes)
-                  background-mode))
-         (current (modus-themes-get-current-theme))
-         (themes-minus-current (delete current (copy-sequence themes))))
-    (or (nth (random (length themes-minus-current)) themes-minus-current)
-        (car themes-minus-current))))
+  (if-let* ((all-themes (or modus-themes-to-load-at-random (modus-themes-get-themes)))
+            (themes (modus-themes-filter-by-background-mode all-themes background-mode)))
+      (let* ((current (modus-themes-get-current-theme))
+             (themes-minus-current (delete current (copy-sequence themes))))
+        (or (nth (random (length themes-minus-current)) themes-minus-current)
+            (car themes-minus-current)))
+    (error "No themes found to load at random")))
 
 ;;;###autoload
 (defun modus-themes-load-random (&optional background-mode)

@@ -542,6 +542,61 @@ Same principle for the commands ~modus-themes-rotate-dark~ and
 part of the background mode they are targetting. [ These two commands
 are introduced as part of {{{development-version}}}. ]
 
+** Option for which themes to load at random
+
+[ The ~modus-themes-to-load-at-random~ is part of {{{development-version}}}. ]
+
+#+vindex: modus-themes-to-load-at-random
+#+findex: modus-themes-load-random
+#+findex: modus-themes-load-random-light
+#+findex: modus-themes-load-random-dark
+The user option ~modus-themes-to-load-at-random~ specifies which
+themes to consider when loading one at random with the commands
+~modus-themes-load-random~, ~modus-themes-load-random-light~, and
+~modus-themes-load-random-dark~.
+
+Possible values include all themes returned by the function
+~modus-themes-get-themes~ ([[#h:86eb375b-9be4-43ce-879a-0686a524a63b][Build on top of the Modus themes]]). Below
+are some examples on how this can be configured.
+
+This is the simplest case. Just specify a list of Modus themes.
+
+#+begin_src emacs-lisp
+;; Those specific themes
+(setq modus-themes-to-load-at-random '(modus-operandi modus-vivendi modus-vivendi-tinted))
+#+end_src
+
+This is a list of themes minus those specified in the ~lambda~.
+
+#+begin_src emacs-lisp
+;; All themes except '(modus-operandi-tritanopia modus-vivendi-tritanopia)
+(setq modus-themes-to-load-at-random
+      (seq-remove
+       (lambda (theme)
+         (memq theme '(modus-operandi-tritanopia modus-vivendi-tritanopia)))
+       (modus-themes-get-themes)))
+#+end_src
+
+And this one is for cases where a theme is built on top of Modus and
+the user wants to control the themes to load from which family.
+
+#+begin_src emacs-lisp
+;; If you are using `doric-themes-take-over-modus-themes-mode' or
+;; related, `modus-themes-get-themes' returns themes from that family
+;; alone.
+;;
+;; If you are using `modus-themes-include-derivatives-mode' you get
+;; all Modus themes.
+;;
+;; An alternative is (modus-themes-get-all-known-themes 'doric-themes)
+;; and the like.
+(setq modus-themes-to-load-at-random
+      (seq-remove
+       (lambda (theme)
+         (memq theme '(doric-pine doric-walnut)))
+       (modus-themes-get-themes)))
+#+end_src
+
 ** Option for font mixing
 :PROPERTIES:
 :ALT_TITLE: Mixed fonts
@@ -6452,17 +6507,17 @@ The Modus themes are a collective effort.  Every bit of work matters.
   Przemysław Kryger, Robert Hepple, Roman Rudakov, Roshan Shariff,
   Russell Sim, Ryan Phillips, Rytis Paškauskas, Rudolf Adamkovič, Sam
   Kleinman, Samuel Culpepper, Saša Janiška, Shreyas Ragavan, Simon
-  Pugnet, Stéphane Marks, Steve Downey, Tassilo Horn, Thanos Apollo,
-  Thibaut Verron, Thomas Heartman, Togan Muftuoglu, Tony Zorman, Trey
-  Merkley, Tomasz Hołubowicz, Toon Claes, Troy Brown, Uri Sharf,
-  Utkarsh Singh, Vincent Foley, Yuta Yamamoto, Zoltan Kiraly. As well
-  as users: Ben, CsBigDataHub1, Emacs Contrib, Eugene, Fourchaux,
-  Fredrik, Moesasji, Nick, Summer Emacs, TheBlob42, TitusMu, Trey,
-  aikrahguzar, amano-kenji, baconabo, bangedorrunt, bepolymathe,
-  bit9tream, case-lambda, catweazle9, chainedghost, derek-upham,
-  doolio, fleimgruber, gitrj95, iSeeU, jixiuf, ltmsyvag, okamsn,
-  pedro-nonfree, pRot0ta1p, realazy, shimeike, shipmints, soaringbird,
-  superuser-does, tumashu, vpxyz, wakamenod.
+  Pugnet, Stéphane Marks, Spike Leung, Steve Downey, Tassilo Horn,
+  Thanos Apollo, Thibaut Verron, Thomas Heartman, Togan Muftuoglu,
+  Tony Zorman, Trey Merkley, Tomasz Hołubowicz, Toon Claes, Troy
+  Brown, Uri Sharf, Utkarsh Singh, Vincent Foley, Yuta Yamamoto,
+  Zoltan Kiraly. As well as users: Ben, CsBigDataHub1, Emacs Contrib,
+  Eugene, Fourchaux, Fredrik, Moesasji, Nick, Summer Emacs, TheBlob42,
+  TitusMu, Trey, aikrahguzar, amano-kenji, baconabo, bangedorrunt,
+  bepolymathe, bit9tream, case-lambda, catweazle9, chainedghost,
+  derek-upham, doolio, fleimgruber, gitrj95, iSeeU, jixiuf, ltmsyvag,
+  okamsn, pedro-nonfree, pRot0ta1p, realazy, shimeike, shipmints,
+  soaringbird, superuser-does, tumashu, vpxyz, wakamenod.
 
 + Packaging :: Basil L.{{{space()}}} Contovounesios, Eli Zaretskii,
   Glenn Morris, Mauro Aranda, Richard Stallman, Stefan Kangas (core
