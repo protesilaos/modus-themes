@@ -295,12 +295,18 @@ If the value is nil or otherwise does not specify two valid Modus
 themes, the command `modus-themes-toggle' reverts to selecting a
 theme from the list of available Modus themes.  In effect, it is
 the same as using the command `modus-themes-select'."
-  :type (let ((themes (mapcar (lambda (theme) (list 'const theme)) modus-themes-items)))
+  :type (let* ((themes (if (fboundp 'modus-themes-get-themes)
+                           (modus-themes-get-themes)
+                         modus-themes-items))
+               (theme-items (mapcar
+                             (lambda (theme)
+                               (list 'const theme))
+                             themes)))
           `(choice
             (const :tag "No toggle" nil)
-            (list :tag "Pick two themes to toggle between"
-                  (choice :tag "Theme one of two" ,@themes)
-                  (choice :tag "Theme two of two" ,@themes))))
+            (list :tag "Pick two theme-items to toggle between"
+                  (choice :tag "Theme one of two" ,@theme-items)
+                  (choice :tag "Theme two of two" ,@theme-items))))
   :package-version '(modus-themes . "4.0.0")
   :version "30.1"
   :group 'modus-themes)
