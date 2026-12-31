@@ -864,10 +864,11 @@ command ‘modus-themes-select’ does.  [ The ‘section-minibuffer’ is part
 of 5.4.0-dev.  ]
 
    The named key ‘section-other’ refers to any other heading that is
-conceptually not like the aforementioned.  This includes sections the
-path to the current Dired directory or any subdirectory that is inserted
-in that buffer, as well as diffs and files in the various Magit buffers.
-[ The ‘section-other’ is part of 5.4.0-dev.  ]
+conceptually not like the aforementioned.  This includes sections like
+the path to the current Dired directory or any subdirectory that is
+inserted in that buffer, the Elfeed group separator headings, as well as
+diffs and files in the various Magit buffers.  [ The ‘section-other’ is
+part of 5.4.0-dev.  ]
 
    The named key ‘commit-summary’ refers to the first line of a commit
 message in version control systems, as used by VC and Magit.  [ The
@@ -7488,118 +7489,118 @@ Node: Option for which themes to load at random29941
 Node: Mixed fonts32009
 Node: Org mode blocks33130
 Node: Heading styles33864
-Node: UI typeface39129
-Node: Palette overrides40102
-Node: Palette extension44479
-Node: Preview theme colors46954
-Node: Commands for the preview palette buffer48649
-Node: Use colors from the Modus themes palette50748
-Node: Get a single color from the palette with modus-themes-get-color-value51781
-Node: Use theme colors in code with modus-themes-with-colors54162
-Node: Advanced customization56512
-Node: DIY Palette override presets58326
-Node: DIY Add support for vc-annotate61154
-Node: DIY Add support for engrave-faces62680
-Node: DIY Stylistic variants using palette overrides72707
-Node: DIY Make the mode line borderless74765
-Node: DIY Make the active mode line colorful76138
-Node: DIY Make the tab bar more or less colorful78354
-Node: DIY Make the fringe invisible or another color80289
-Node: DIY Make links use subtle or no underlines81484
-Node: DIY Make prompts more or less colorful82600
-Node: DIY Make completion matches more or less colorful83861
-Node: DIY Make comments yellow and strings green87347
-Node: DIY Make code syntax use the old alt-syntax style89051
-Node: DIY Make use of alternative styles for code syntax92160
-Node: DIY Make matching parenthesis more or less intense95621
-Node: DIY Make box buttons more or less gray96990
-Node: DIY Make TODO and DONE more or less intense98002
-Node: DIY Make headings more or less colorful99499
-Node: DIY Make Org block colors more or less colorful101613
-Node: DIY Make Org agenda more or less colorful106067
-Node: DIY Make inline code in prose use alternative styles109239
-Node: DIY Make mail citations and headers more or less colorful111527
-Node: DIY Make the region preserve text colors plus other styles113891
-Node: DIY Make mouse highlights more or less colorful115445
-Node: DIY Make language underlines less colorful116456
-Node: DIY Make line numbers use alternative styles117606
-Node: DIY Make diffs use only a foreground119247
-Node: DIY Make deuteranopia diffs red and blue instead of yellow and blue122128
-Node: DIY More accurate colors in terminal emulators124598
-Node: DIY Range of color with terminal emulators125906
-Node: DIY Per-theme customization settings128698
-Node: DIY Do not extend the region background130131
-Node: DIY Add padding to the mode line130928
-Node: DIY Remap face with local value133853
-Node: DIY Font configurations for Org and others136385
-Ref: DIY Font configurations for Org and others-Footnote-1139367
-Node: DIY Configure bold and italic faces139554
-Node: DIY Custom Org todo keyword and priority faces144188
-Node: DIY Custom Org emphasis faces147928
-Node: DIY Use colored Org source blocks per language152799
-Node: DIY Measure color contrast157528
-Node: DIY Load theme depending on time of day160245
-Node: DIY Backdrop for pdf-tools161272
-Node: DIY Toggle themes without reloading them164462
-Node: DIY Use more spacious margins or padding in Emacs frames165809
-Node: DIY Custom hl-todo colors170041
-Node: DIY Add support for solaire-mode171856
-Node: DIY Add support for meow-mode174963
-Node: DIY Add support for combobulate176773
-Node: DIY Use a hook at the post-load-theme phase180396
-Node: DIY A theme-agnostic hook for theme loading182743
-Node: Build on top of the Modus themes185370
-Node: Complete example of a Modus derivative theme191607
-Node: Complete example of a package that is derived from Modus192765
-Node: Complete example of a private theme derived from Modus195912
-Node: Complete example of a custom theme with its own palette197687
-Node: Complete example that also uses modus-themes-generate-palette202444
-Node: Determine what counts as a Modus theme219387
-Node: Create convenience commands to load a derivative theme222828
-Node: Arrange to activate your derivative themes225167
-Node: Face coverage227254
-Node: Supported packages227718
-Node: Indirectly covered packages233753
-Node: Notes on individual packages235111
-Node: Note on calendarel weekday and weekend colors236213
-Node: Note on git-gutter in Doom Emacs237363
-Node: Note on php-mode multiline comments239885
-Node: Note on underlines in compilation buffers240647
-Node: Note on inline Latex in Org buffers241521
-Node: Note on dimmerel242132
-Node: Note on display-fill-column-indicator-mode243617
-Node: Note on highlight-parenthesesel245068
-Node: Note on mmm-modeel background colors251147
-Node: Note for prism253498
-Node: Note on company-mode overlay pop-up256709
-Ref: Note on company-mode overlay pop-up-Footnote-1257439
-Ref: Note on company-mode overlay pop-up-Footnote-2257506
-Node: Note on ERC escaped color sequences257561
-Ref: Note on ERC escaped color sequences-Footnote-1258989
-Node: Note on powerline or spaceline259099
-Node: Note on SHR colors259515
-Node: Note on SHR fonts259936
-Node: Note on Ement colors and fonts260625
-Node: Note on pdf-tools link hints262145
-Node: Note on the Notmuch logo264603
-Node: Note on goto-address-mode faces265137
-Node: Frequently Asked Questions266257
-Node: Is the contrast ratio about adjacent colors?266887
-Node: What does it mean to avoid exaggerations?268392
-Node: Why are colors mostly variants of blue magenta cyan?270242
-Node: What is the best setup for legibility?274654
-Node: Are these color schemes?277295
-Node: Port the Modus themes to other platforms?280938
-Node: Contributing283828
-Node: Sources of the themes284227
-Node: Issues you can help with284968
-Node: Patches require copyright assignment to the FSF286290
-Node: Acknowledgements288504
-Node: GNU Free Documentation License293563
-Node: Indices318726
-Node: Function index318905
-Node: Variable index324283
-Node: Concept index329017
+Node: UI typeface39172
+Node: Palette overrides40145
+Node: Palette extension44522
+Node: Preview theme colors46997
+Node: Commands for the preview palette buffer48692
+Node: Use colors from the Modus themes palette50791
+Node: Get a single color from the palette with modus-themes-get-color-value51824
+Node: Use theme colors in code with modus-themes-with-colors54205
+Node: Advanced customization56555
+Node: DIY Palette override presets58369
+Node: DIY Add support for vc-annotate61197
+Node: DIY Add support for engrave-faces62723
+Node: DIY Stylistic variants using palette overrides72750
+Node: DIY Make the mode line borderless74808
+Node: DIY Make the active mode line colorful76181
+Node: DIY Make the tab bar more or less colorful78397
+Node: DIY Make the fringe invisible or another color80332
+Node: DIY Make links use subtle or no underlines81527
+Node: DIY Make prompts more or less colorful82643
+Node: DIY Make completion matches more or less colorful83904
+Node: DIY Make comments yellow and strings green87390
+Node: DIY Make code syntax use the old alt-syntax style89094
+Node: DIY Make use of alternative styles for code syntax92203
+Node: DIY Make matching parenthesis more or less intense95664
+Node: DIY Make box buttons more or less gray97033
+Node: DIY Make TODO and DONE more or less intense98045
+Node: DIY Make headings more or less colorful99542
+Node: DIY Make Org block colors more or less colorful101656
+Node: DIY Make Org agenda more or less colorful106110
+Node: DIY Make inline code in prose use alternative styles109282
+Node: DIY Make mail citations and headers more or less colorful111570
+Node: DIY Make the region preserve text colors plus other styles113934
+Node: DIY Make mouse highlights more or less colorful115488
+Node: DIY Make language underlines less colorful116499
+Node: DIY Make line numbers use alternative styles117649
+Node: DIY Make diffs use only a foreground119290
+Node: DIY Make deuteranopia diffs red and blue instead of yellow and blue122171
+Node: DIY More accurate colors in terminal emulators124641
+Node: DIY Range of color with terminal emulators125949
+Node: DIY Per-theme customization settings128741
+Node: DIY Do not extend the region background130174
+Node: DIY Add padding to the mode line130971
+Node: DIY Remap face with local value133896
+Node: DIY Font configurations for Org and others136428
+Ref: DIY Font configurations for Org and others-Footnote-1139410
+Node: DIY Configure bold and italic faces139597
+Node: DIY Custom Org todo keyword and priority faces144231
+Node: DIY Custom Org emphasis faces147971
+Node: DIY Use colored Org source blocks per language152842
+Node: DIY Measure color contrast157571
+Node: DIY Load theme depending on time of day160288
+Node: DIY Backdrop for pdf-tools161315
+Node: DIY Toggle themes without reloading them164505
+Node: DIY Use more spacious margins or padding in Emacs frames165852
+Node: DIY Custom hl-todo colors170084
+Node: DIY Add support for solaire-mode171899
+Node: DIY Add support for meow-mode175006
+Node: DIY Add support for combobulate176816
+Node: DIY Use a hook at the post-load-theme phase180439
+Node: DIY A theme-agnostic hook for theme loading182786
+Node: Build on top of the Modus themes185413
+Node: Complete example of a Modus derivative theme191650
+Node: Complete example of a package that is derived from Modus192808
+Node: Complete example of a private theme derived from Modus195955
+Node: Complete example of a custom theme with its own palette197730
+Node: Complete example that also uses modus-themes-generate-palette202487
+Node: Determine what counts as a Modus theme219430
+Node: Create convenience commands to load a derivative theme222871
+Node: Arrange to activate your derivative themes225210
+Node: Face coverage227297
+Node: Supported packages227761
+Node: Indirectly covered packages233796
+Node: Notes on individual packages235154
+Node: Note on calendarel weekday and weekend colors236256
+Node: Note on git-gutter in Doom Emacs237406
+Node: Note on php-mode multiline comments239928
+Node: Note on underlines in compilation buffers240690
+Node: Note on inline Latex in Org buffers241564
+Node: Note on dimmerel242175
+Node: Note on display-fill-column-indicator-mode243660
+Node: Note on highlight-parenthesesel245111
+Node: Note on mmm-modeel background colors251190
+Node: Note for prism253541
+Node: Note on company-mode overlay pop-up256752
+Ref: Note on company-mode overlay pop-up-Footnote-1257482
+Ref: Note on company-mode overlay pop-up-Footnote-2257549
+Node: Note on ERC escaped color sequences257604
+Ref: Note on ERC escaped color sequences-Footnote-1259032
+Node: Note on powerline or spaceline259142
+Node: Note on SHR colors259558
+Node: Note on SHR fonts259979
+Node: Note on Ement colors and fonts260668
+Node: Note on pdf-tools link hints262188
+Node: Note on the Notmuch logo264646
+Node: Note on goto-address-mode faces265180
+Node: Frequently Asked Questions266300
+Node: Is the contrast ratio about adjacent colors?266930
+Node: What does it mean to avoid exaggerations?268435
+Node: Why are colors mostly variants of blue magenta cyan?270285
+Node: What is the best setup for legibility?274697
+Node: Are these color schemes?277338
+Node: Port the Modus themes to other platforms?280981
+Node: Contributing283871
+Node: Sources of the themes284270
+Node: Issues you can help with285011
+Node: Patches require copyright assignment to the FSF286333
+Node: Acknowledgements288547
+Node: GNU Free Documentation License293606
+Node: Indices318769
+Node: Function index318948
+Node: Variable index324326
+Node: Concept index329060
 
 End Tag Table
 

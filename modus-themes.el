@@ -444,10 +444,10 @@ what various commands of the Consult package do as well as what the
 command `modus-themes-select' does.
 
 The named key `section-other' refers to any other heading that is
-conceptually not like the aforementioned.  This includes sections the
-path to the current Dired directory or any subdirectory that is inserted
-in that buffer, as well as diffs and files in the various Magit
-buffers.
+conceptually not like the aforementioned.  This includes sections like
+the path to the current Dired directory or any subdirectory that is
+inserted in that buffer, the Elfeed group separator headings, as well as
+diffs and files in the various Magit buffers.
 
 The named key `commit-summary' refers to the first line of a commit
 message in version control systems, as used by VC and Magit.
@@ -5288,7 +5288,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(elfeed-search-filter-face ((,c :inherit modus-themes-bold)))
     `(elfeed-search-marked-face ((,c :inherit modus-themes-mark-select)))
     `(elfeed-search-last-update-face ((,c :inherit modus-themes-bold :foreground ,date-common)))
-    `(elfeed-search-separator-face ((,c :inherit modus-themes-bold :foreground ,date-common :underline t)))
+    `(elfeed-search-separator-face ((,c ,@(modus-themes--heading 'section-other fg-main))))
     `(elfeed-search-tag-face ((,c :foreground ,accent-0)))
     `(elfeed-search-title-face ((,c :foreground ,fg-dim)))
     `(elfeed-search-unread-count-face (( )))
