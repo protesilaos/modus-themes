@@ -5293,7 +5293,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(elfeed-search-title-face ((,c :foreground ,fg-dim)))
     `(elfeed-search-unread-count-face (( )))
     `(elfeed-search-unread-title-face ((,c :inherit bold :foreground ,fg-main)))
-    `(elfeed-show-header-face ((,c :inherit modus-themes-bold)))
+    `(elfeed-show-header-face ((,c :inherit bold)))
     `(elfeed-show-title-face ((,c :inherit modus-themes-bold :foreground ,mail-subject)))
     `(elfeed-show-author-face ((,c :inherit modus-themes-bold :foreground ,mail-recipient)))
     `(elfeed-show-date-face ((,c :foreground ,date-common)))
