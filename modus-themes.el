@@ -5614,7 +5614,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(gnus-cite-10 ((,c :inherit modus-themes-slant :foreground ,mail-cite-1)))
     `(gnus-cite-11 ((,c :inherit modus-themes-slant :foreground ,mail-cite-2)))
     `(gnus-cite-attribution ((,c :inherit modus-themes-slant)))
-    `(gnus-emphasis-bold ((,c :inherit modus-themes-bold)))
+    `(gnus-emphasis-bold ((,c :inherit bold)))
     `(gnus-emphasis-bold-italic ((,c :inherit bold-italic)))
     `(gnus-emphasis-highlight-words ((,c :foreground ,warning)))
     `(gnus-emphasis-italic ((,c :inherit italic)))
