@@ -4779,7 +4779,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(anzu-match-1 ((,c :inherit modus-themes-search-rx-group-0)))
     `(anzu-match-2 ((,c :inherit modus-themes-search-rx-group-1)))
     `(anzu-match-3 ((,c :inherit modus-themes-search-rx-group-2)))
-    `(anzu-mode-line ((,c modus-themes-bold bold)))
+    `(anzu-mode-line ((,c :inherit modus-themes-bold)))
     `(anzu-mode-line-no-match ((,c :inherit modus-themes-bold :foreground ,modeline-err)))
     `(anzu-replace-highlight ((,c :background ,bg-search-replace :foreground ,fg-search-replace)))
     `(anzu-replace-to ((,c :background ,bg-search-current :foreground ,fg-search-current)))
