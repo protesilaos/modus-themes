@@ -6085,7 +6085,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(magit-refname-stash ((,c :foreground ,fg-dim)))
     `(magit-refname-wip ((,c :foreground ,fg-dim)))
     `(magit-section-heading ((,c ,@(modus-themes--heading 'section-other fg-alt))))
-    `(magit-section-heading-selection ((,c :inherit modus-themes-bold :background ,bg-hover-secondary)))
+    `(magit-section-heading-selection ((,c :background ,bg-hover-secondary)))
     `(magit-section-highlight ((,c :background ,bg-dim)))
     `(magit-section-secondary-heading ((,c :inherit modus-themes-bold)))
     `(magit-sequence-done ((,c :foreground ,info)))
