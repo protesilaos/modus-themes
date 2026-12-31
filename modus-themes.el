@@ -5645,7 +5645,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(gnus-group-news-low-empty ((,c :foreground ,fg-dim)))
     `(gnus-header-content ((,c :foreground ,mail-other)))
     `(gnus-header-from ((,c :inherit modus-themes-bold :foreground ,mail-recipient)))
-    `(gnus-header-name ((,c :inherit modus-themes-bold)))
+    `(gnus-header-name ((,c :inherit bold)))
     `(gnus-header-newsgroups ((,c :foreground ,mail-other)))
     `(gnus-header-subject ((,c :inherit modus-themes-bold :foreground ,mail-subject)))
     `(gnus-server-agent ((,c :inherit modus-themes-bold)))
