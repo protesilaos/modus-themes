@@ -5360,7 +5360,7 @@ If COLOR is unspecified, then return :box unspecified."
 ;;;;; embark
     `(embark-collect-group-title ((,c ,@(modus-themes--heading 'section-minibuffer fg-dim nil nil 0.9))))
     `(embark-keybinding ((,c :inherit (bold modus-themes-fixed-pitch) :foreground ,keybind)))
-    `(embark-keybinding-repeat ((,c :inherit modus-themes-bold)))
+    `(embark-keybinding-repeat (( )))
     `(embark-selected ((,c :inherit modus-themes-mark-select)))
 ;;;;; ement (ement.el)
     `(ement-room-fully-read-marker ((,c :foreground ,info)))
