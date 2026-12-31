@@ -4644,7 +4644,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(comint-highlight-input ((,c :inherit modus-themes-bold)))
     `(comint-highlight-prompt ((,c :inherit modus-themes-prompt)))
     `(confusingly-reordered ((,c :underline (:style wave :color ,underline-err))))
-    `(edmacro-label ((,c :inherit modus-themes-bold :foreground ,accent-0)))
+    `(edmacro-label ((,c :inherit bold :foreground ,accent-0)))
     `(error ((,c :inherit modus-themes-bold :foreground ,err)))
     `(escape-glyph ((,c :inherit modus-themes-bold :foreground ,keybind)))
     `(file-name-shadow ((,c :foreground ,fg-dim)))
