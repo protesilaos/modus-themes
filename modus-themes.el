@@ -5358,7 +5358,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(elpher-gemini-heading2 ((,c :inherit modus-themes-heading-2)))
     `(elpher-gemini-heading3 ((,c :inherit modus-themes-heading-3)))
 ;;;;; embark
-    `(embark-collect-group-title ((,c :inherit modus-themes-bold :foreground ,name)))
+    `(embark-collect-group-title ((,c ,@(modus-themes--heading 'section-minibuffer fg-dim nil nil 0.9))))
     `(embark-keybinding ((,c :inherit (bold modus-themes-fixed-pitch) :foreground ,keybind)))
     `(embark-keybinding-repeat ((,c :inherit modus-themes-bold)))
     `(embark-selected ((,c :inherit modus-themes-mark-select)))
