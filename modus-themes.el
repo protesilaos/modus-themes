@@ -6258,13 +6258,7 @@ If COLOR is unspecified, then return :box unspecified."
        (((supports :box t))
         ,@(modus-themes--box border-mode-line-active nil nil))
        (t :underline ,border-mode-line-active)))
-    `(mode-line-active
-      ((default :inherit modus-themes-ui-variable-pitch
-                :background ,bg-mode-line-active
-                :foreground ,fg-mode-line-active)
-       (((supports :box t))
-        ,@(modus-themes--box border-mode-line-active nil nil))
-       (t :underline ,border-mode-line-active)))
+    '(mode-line-active ((t :inherit mode-line)))
     `(mode-line-buffer-id ((,c :inherit bold)))
     `(mode-line-emphasis ((,c :inherit italic :foreground ,modeline-info)))
     `(mode-line-highlight
