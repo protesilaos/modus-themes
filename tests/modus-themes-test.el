@@ -1,6 +1,6 @@
 ;;; modus-themes-test.el --- Unit tests for the Modus themes -*- lexical-binding: t -*-
 
-;; Copyright (C) 2025-2026  Free Software Foundation, Inc.
+;; Copyright (C) 2025-2027  Free Software Foundation, Inc.
 
 ;; Author: Protesilaos <info@protesilaos.com>,
 ;;         Rudolf Adamkovič <rudolf@adamkovic.org>
